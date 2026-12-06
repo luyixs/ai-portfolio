@@ -24,7 +24,26 @@ npx serve .
 
 ## 2. 部署到 GitHub Pages
 
-### 2.1 推送仓库
+### 2.0 一键部署（推荐）
+
+GitHub 从 2021 年起**不再接受账号密码**做 Git / API 认证（密码登录会直接返回 401），必须用 Personal Access Token。
+
+1. 打开 <https://github.com/settings/tokens/new?scopes=repo,workflow&description=luyixs-portfolio> 生成令牌，勾上 `repo` 与 `workflow`；
+2. 在仓库目录执行（令牌不会写入任何文件）：
+
+```bash
+python deploy.py --token ghp_xxxxxxxx
+```
+
+脚本会依次完成：校验令牌 → 建仓库（默认 `ai-portfolio`）→ 推送 `main` → 开启 Pages → 触发构建 → 等待并打印访问地址。
+
+想用根域名 `https://<用户名>.github.io/`，把仓库名换成 `<用户名>.github.io`：
+
+```bash
+python deploy.py --token ghp_xxxxxxxx --repo <用户名>.github.io
+```
+
+### 2.1 手动推送（不想用脚本时）
 
 ```bash
 cd ai-portfolio
