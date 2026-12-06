@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>luyixs · AI 应用开发</title>
+<meta name="description" content="在制造业做 AI 应用：图纸参数问答、采购与安全库存算法、多角色 Agent 运行时、三维订单查看。项目、做法与结果。">
+<meta name="keywords" content="AI 应用,Agent,RAG,制造业系统,个人作品集">
+<meta name="author" content="luyixs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="luyixs · AI 应用开发">
+<meta property="og:description" content="在工厂里做 AI 应用，把做过的项目、踩过的坑和验收方式写下来。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f5f0'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Georgia,serif' fill='%23b3341f' text-anchor='middle'%3El%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#/home" data-nav="home" aria-label="回到首页">luyixs<span class="brand-dot">.</span></a>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#/projects" data-nav="projects">项目</a>
+      <a href="#/capability" data-nav="capability">能力</a>
+      <a href="#/tracks" data-nav="tracks">三条线</a>
+      <a href="#/method" data-nav="method">做法</a>
+      <a href="#/about" data-nav="about">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchTrigger" type="button" aria-label="搜索" title="搜索 Ctrl+K">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换主题" title="浅色 / 深色">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="view active" id="view-home" aria-label="首页">
+    <div class="container">
+
+      <div class="hero">
+        <div class="hero-main">
+          <p class="hero-eyebrow"><i class="dot"></i>目前在制造业做 AI 应用</p>
+          <h1 class="hero-name">luyixs</h1>
+          <p class="hero-role">AI 应用开发 · 产品与工程都做</p>
+          <p class="hero-lead">我在工厂里写软件，这两年写的大多带 AI。给仓管做扫码查料，给计划员算安全库存，给产线做扫码看三维图纸，也做过一套让多个 AI 角色一起拆活干、还能被审计的协作系统。</p>
+          <p class="hero-lead">我习惯先把不确定的地方圈出来：哪些交给模型，哪些必须交给规则和解析器。这决定了一套系统能不能真的上线，而不只是演示得好看。</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#/projects" data-nav="projects">看项目</a>
+            <a class="btn" href="#/about" data-nav="about">关于我</a>
+          </div>
+        </div>
+
+        <ul class="hero-facts" id="heroFacts"></ul>
+      </div>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <h2>做过的项目</h2>
+          <a class="more" href="#/projects" data-nav="projects">全部 12 个 →</a>
+        </div>
+        <div class="card-grid" id="featuredProjects"></div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <h2>业务里反复出现的三种需求</h2>
+          <a class="more" href="#/tracks" data-nav="tracks">看完整链路 →</a>
+        </div>
+        <p class="section-note">查得到、算得准、协作得起来。三件事共用同一套东西：工具契约、上下文治理、审计和回滚。所以我不是做了三套系统，是同一套底子落在三个场景上。</p>
+        <div class="track-grid" id="homeTracks"></div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <h2>我做事的方式</h2>
+          <a class="more" href="#/method" data-nav="method">验收与复盘 →</a>
+        </div>
+        <p class="section-note">下面几条不是写在简历上的词，是吃过亏之后自己定下的规矩，项目里也确实按这个执行。</p>
+        <div class="rule-list" id="homeRules"></div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ==================== 项目 ==================== -->
+  <section class="view" id="view-projects" aria-label="项目">
+    <div class="container">
+      <div class="page-head">
+        <h1>项目</h1>
+        <p class="lead">12 个做得比较完整的，加上几件花过时间但没成体系的事。名字、编号、数字都做过脱敏，客户和公司不会出现在这里。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input type="search" id="projectSearch" placeholder="搜项目名、技术栈、关键词" autocomplete="off" aria-label="搜索项目">
+        </div>
+        <div class="filter-chips" id="filterChips"></div>
+        <div class="view-switch" role="group" aria-label="切换密度">
+          <button type="button" class="active" data-layout="grid" aria-label="卡片视图"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+          <button type="button" data-layout="list" aria-label="紧凑视图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </div>
+
+      <p class="result-meta" id="resultMeta"></p>
+      <div class="card-grid" id="allProjects"></div>
+
+      <section class="section">
+        <div class="section-head"><h2>工程实践与读过的源码</h2></div>
+        <p class="section-note">迁移、工具链、调研、小工具。没做成独立页面，但确实花过时间。</p>
+        <div class="mini-grid" id="miniProjects"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== 项目详情 ==================== -->
+  <section class="view" id="view-project" aria-label="项目详情">
+    <div class="container" id="projectDetail"></div>
+  </section>
+
+  <!-- ==================== 能力 ==================== -->
+  <section class="view" id="view-capability" aria-label="能力">
+    <div class="container">
+      <div class="page-head">
+        <h1>Agent 运行时，我具体落了什么</h1>
+        <p class="lead">这些词容易被写进架构图就算完成。下面每一项都指到某个仓库里的某个模块，点左边可以看右边。最后一节是生产环境里真会出问题的八种情况，以及当时怎么处理的。</p>
+      </div>
+
+      <div class="cap-layout">
+        <div class="cap-list" id="capabilityList"></div>
+        <aside class="cap-detail" id="capabilityDetail"></aside>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><h2>上线之后遇到的八类麻烦</h2></div>
+        <div class="problem-table" id="problemTable"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>评测、追踪与技能进化</h2></div>
+        <div class="eval-grid" id="evalGrid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>能力落在哪个项目</h2></div>
+        <div class="matrix-scroll"><div class="matrix" id="capMatrix"></div></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== 三条线 ==================== -->
+  <section class="view" id="view-tracks" aria-label="三条线">
+    <div class="container">
+      <div class="page-head">
+        <h1>问答、问数、协作</h1>
+        <p class="lead">这是工厂里最常被问到的三件事：这个东西是什么规格、这个月该备多少货、这批活谁来干。三条线写在下面，每个环节都写清是谁在做——模型、规则，还是人。</p>
+      </div>
+      <div id="trackDetail"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 做法 ==================== -->
+  <section class="view" id="view-method" aria-label="做法">
+    <div class="container">
+      <div class="page-head">
+        <h1>怎么验收，怎么复盘</h1>
+        <p class="lead">这些规则写在仓库最前面，不是事后总结。有几条写得挺硬，是因为违反了真出过事。</p>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><h2>开发约束</h2></div>
+        <div class="rule-list" id="ironRules"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>版本门禁</h2></div>
+        <p class="section-note">一版一版往上走，每条不通过就不进下一版。看着烦，但省下了很多「上线三天再回滚」。</p>
+        <div class="gate-timeline" id="gateTimeline"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>从现场跑到指标</h2></div>
+        <div class="loop-flow" id="loopFlow"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>上线之后留下的数字</h2></div>
+        <div class="metric-grid" id="metricGrid"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== 关于 ==================== -->
+  <section class="view" id="view-about" aria-label="关于">
+    <div class="container">
+      <div class="page-head">
+        <h1>关于我</h1>
+        <p class="lead">产品侧的需求、原型、验收判据是我写的；FastAPI、LangGraph、Vue 3、Kotlin 和 SQL 也是我自己串起来的。带过 30 人的技术团队，也一个人从零交付过四端系统。</p>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-main">
+          <section class="section">
+            <div class="section-head"><h2>经历</h2></div>
+            <div class="timeline" id="aboutTimeline"></div>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>常被问到的几个问题</h2></div>
+            <div class="faq" id="aboutFaq"></div>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>用过的东西</h2></div>
+            <div class="stack-cloud" id="stackCloud"></div>
+          </section>
+        </div>
+
+        <aside class="about-side">
+          <div class="side-card">
+            <h3 id="ownerName">luyixs</h3>
+            <p class="role-line">AI 应用开发 / 产品方向</p>
+            <ul class="profile-meta" id="profileMeta"></ul>
+            <button class="btn btn-solid wide" id="copyIntro" type="button">复制一段自我介绍</button>
+          </div>
+          <div class="side-card">
+            <h3>脱敏说明</h3>
+            <div class="desens-list" id="desensRules"></div>
+            <p class="fineprint">这是公开静态页，不含能认到具体企业、客户或个人的信息。原始简历、合同、编号、内网资料只留在本地，不进仓库。</p>
+          </div>
+          <div class="side-card">
+            <h3>联系</h3>
+            <p class="small-muted">公开页不放电话和邮箱，请走招聘平台或简历里的渠道。要看更完整的材料，面试时可以现场演示。</p>
+            <button class="btn wide" id="printBtn" type="button">打印 / 存成 PDF</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">luyixs<span class="brand-dot">.</span><span class="footer-note">纯静态页面，没有外部依赖</span></div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="#/projects" data-nav="projects">项目</a>
+      <a href="#/capability" data-nav="capability">能力</a>
+      <a href="#/tracks" data-nav="tracks">三条线</a>
+      <a href="#/method" data-nav="method">做法</a>
+      <a href="#/about" data-nav="about">关于</a>
+      <button type="button" id="backTop">回到顶部 ↑</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="cmd-overlay" id="cmdOverlay" aria-hidden="true">
+  <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="text" id="cmdInput" placeholder="搜项目、能力、技术栈" autocomplete="off" aria-label="搜索输入">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+    <div class="cmd-foot"><span>↑↓ 选择</span><span>↵ 打开</span><span>Ctrl K</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/data-projects.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
