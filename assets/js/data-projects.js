@@ -13,7 +13,7 @@ window.SITE_PROJECTS = {
       status: 'live', statusText: 'v1.0.0 GA', period: '2026.11 – 2026.12',
       role: '产品定义 / 架构 / 全栈实现', featured: true,
       desc: '给一个团队用的协作系统：角色是持久的，任务是能验收的，记忆和技能默认不共享。几个 AI 角色在一个项目里干活，谁干了什么、为什么干得了，事后查得到。',
-      summary: '做这套东西的起点不是「想做个 Agent 平台」，而是发现多个 Agent 一起长跑时，记忆会串、权限收不回来、跑到一半崩了接不上。所以我把四件事做成了结构：角色注册成独立运行时预设，正文不进主会话；子角色启动前把权限快照钉死；记忆分四层作用域，跨层要审批；每步写检查点。落地是 12 张领域表、7 个工具、18 项权限能力，版本从 G0 推到 G8 才敢叫 v1.0.0。',
+      summary: '做这套东西的起点，是发现多个 Agent 一起长跑时记忆会串、权限收不回来、跑到一半崩了接不上。没人一开始就想要一个「Agent 平台」。所以我把四件事做成了结构：角色注册成独立运行时预设，正文不进主会话；子角色启动前把权限快照钉死；记忆分四层作用域，跨层要审批；每步写检查点。落地是 12 张领域表、7 个工具、18 项权限能力，版本从 G0 推到 G8 才敢叫 v1.0.0。',
       stack: ['TypeScript', 'React', 'Cordis Service', 'storageDomain', 'agentPresets', 'subagents', 'schedule', 'skills', 'zod', 'vitest', 'pnpm workspace', 'esbuild', 'JSONL 导出'],
       metrics: [
         { num: '12', label: '领域表 / 唯一结构化真源' },
@@ -101,7 +101,7 @@ window.SITE_PROJECTS = {
         { k: 'GEN', t: '生成回答', d: '多轮上下文 + Skill 按需加载' },
         { k: 'TRACE', t: '溯源与评测', d: '字段级证据 + 逐字段回归' }
       ],
-      archNote: '分层：frontend（Vue 3 + TDesign）→ backend（FastAPI + SQLite + Pydantic）→ agent（Deep Agent 核心：子 Agent 协作、中间件、Skills、虚拟文件系统、长期记忆）→ cad 领域包（parser / understanding / nlp）。关键设计是「确定性层与生成层分离」：几何与参数事实由解析器与规则管道保证，LLM 只负责语义理解、意图分派与结果解释。',
+      archNote: '分层：frontend（Vue 3 + TDesign）→ backend（FastAPI + SQLite + Pydantic）→ agent（Deep Agent，内含子 Agent 协作、中间件、Skills、虚拟文件系统、长期记忆）→ cad 领域包（parser / understanding / nlp）。关键设计是「确定性层与生成层分离」：几何与参数事实由解析器与规则管道保证，LLM 只负责语义理解、意图分派与结果解释。',
       aiInserts: [
         { step: 'IN-01', t: '检索增强而非全文投喂', d: '把整张图纸变成 123 个可检索的参数条目，问题先召回相关条目再生成，控制上下文长度同时保留事实依据。' },
         { step: 'IN-02', t: '意图分类收窄幻觉面', d: '规则管道先判问题类型与参数名，命中即走确定性查询；只有规则未覆盖的表达才交给模型。' },
@@ -158,7 +158,7 @@ window.SITE_PROJECTS = {
         { k: 'EXPAND', t: '展开下一弧', d: '参考前文摘要 + 角色快照滚动规划' },
         { k: 'STORE', t: 'Checkpoint', d: 'Progress / Outline / Drafts / 状态快照持久化' }
       ],
-      archNote: '设计取舍很明确：「越简单越稳定，拒绝复杂编排」。Host 是薄外壳，Coordinator 在一次长循环里自主决策，子代理各带独立 context，Store 只存工件与 checkpoint。把复杂任务成功率问题拆成三块——状态机抑制漂移、分层摘要控制上下文、步骤级 checkpoint 保证恢复，而不是靠更长的提示词硬扛。',
+      archNote: '设计取舍很明确：「越简单越稳定，拒绝复杂编排」。Host 是薄外壳，Coordinator 在一次长循环里自主决策，子代理各带独立 context，Store 只存工件与 checkpoint。把复杂任务成功率问题拆成三块：状态机抑制漂移、分层摘要控制上下文、步骤级 checkpoint 保证恢复，而不是靠更长的提示词硬扛。',
       aiInserts: [
         { step: 'IN-01', t: '长循环自主规划', d: '一次 Prompt 写完整本书，Host 不介入调度；Coordinator 读 novel_context、调子代理、读结果、继续。' },
         { step: 'IN-02', t: '滚动规划避免远期空洞', d: '不一次性规划全部章节，随写作推进展开下一弧，每次展开都带前文摘要与角色状态。' },
@@ -333,7 +333,7 @@ window.SITE_PROJECTS = {
       ],
       archNote: '服务端按 lib/（config / python / orders / converter / static / handlers / server）分层，转换编排器在 _tools/ 以 Python 子进程运行，node:test 覆盖服务层、unittest + regression 覆盖解析层。关键取舍：几何精度交给确定性解析器，不让模型猜坐标；结构化输出 model.json 同时为后续 AI 问答 / 问数准备好字段级数据底座。',
       aiInserts: [
-        { step: 'IN-01', t: '多模态解析与结构化', d: '把 DWG 几何、FXM 属性、PXM 部件与 XML 孔位做字段级清洗与结构化，按 ID 与模型实体关联——这是 AI 能「读懂」订单的前提。' },
+        { step: 'IN-01', t: '多模态解析与结构化', d: '把 DWG 几何、FXM 属性、PXM 部件与 XML 孔位做字段级清洗与结构化，按 ID 与模型实体关联。这是 AI 能「读懂」订单的前提。' },
         { step: 'IN-02', t: '为 AI 问答准备知识源', d: '板材名称、材料、条码、尺寸、开孔、封边、纹向等字段成为可检索条目，可直接接入参数问答 Agent。' },
         { step: 'IN-03', t: '为 AI 问数准备事实表', d: '板件清单、材料用量、孔位统计变成结构化数据，支撑自然语言查询「这单用了多少块 18mm 板」。' },
         { step: 'IN-04', t: '现场协作的交互入口', d: '扫码即看把解析结果送到产线实际动作里，PC / 手机共用一套代码，人机交互不依赖专业软件。' },
@@ -359,7 +359,7 @@ window.SITE_PROJECTS = {
       status: 'live', statusText: '二期工程', period: '2026.03 – 至今',
       role: '产品设计 / 全栈交付', featured: false,
       desc: '一个人交付的四端系统：办公室用 Win7 桌面端，仓管拿 PDA 扫码，管理层看 Web 看板，后端一套服务。余料从录进去、到用掉、到该清理，全在这条线上。',
-      summary: '四端不再各连数据库，统一走服务端 HTTP，17 个路由模块。业务侧有 9 态余料状态机、仓位分配、弃用四维评分和智能匹配推荐。文档驱动的渐进式重构做了 60 多批：先写方案、报告、确认，再注释改名，测试过了才算完；一期归档只读可回溯。配板算法冻结成独立插件，谁想改都要出专项报告——那个东西改坏的代价是一整批板。',
+      summary: '四端不再各连数据库，统一走服务端 HTTP，17 个路由模块。业务侧有 9 态余料状态机、仓位分配、弃用四维评分和智能匹配推荐。文档驱动的渐进式重构做了 60 多批：先写方案、报告、确认，再注释改名，测试过了才算完；一期归档只读可回溯。配板算法冻结成独立插件，谁想改都要出专项报告。那东西一旦改坏，代价是一整批板。',
       stack: ['Python 3.8 + FastAPI + uvicorn', 'PyQt5（Win7）', 'Kotlin + Jetpack Compose', 'Vue 3 + Vite + TS', 'Element Plus + ECharts + Pinia', 'MySQL', 'SQL Server 只读桥', 'Nuitka / PyInstaller', 'pytest'],
       metrics: [
         { num: '4 端', label: 'PC / PDA / Web / Server' },
@@ -447,7 +447,7 @@ window.SITE_PROJECTS = {
         { k: 'VERIFY', t: '双端验证', d: '新旧并行比对 · 测试用例' },
         { k: 'RELEASE', t: '5 期上线', d: '逐期切流 · 业务零中断' }
       ],
-      archNote: '迁移总体规划先冻结「数据来源 / 目标系统 / 边界」：旧系统 7 个 WCF 服务 + 1 个 REST API + 20+ 后台任务，目标平台按模块切分并以多数据源承接过渡期。关键产品判断是「先对齐字段与流程事实，再写新代码」——逆向报告逐行标注依据，避免凭猜测复刻业务逻辑。',
+      archNote: '迁移总体规划先冻结「数据来源 / 目标系统 / 边界」：旧系统 7 个 WCF 服务 + 1 个 REST API + 20+ 后台任务，目标平台按模块切分并以多数据源承接过渡期。关键产品判断是「先对齐字段与流程事实，再写新代码」。逆向报告逐行标注依据，避免凭猜测复刻业务逻辑。',
       aiInserts: [
         { step: 'IN-01', t: 'AI 表单 Schema 自动生成', d: '业务描述 → 字段清单 → 表单 Schema 草案 → 人工确认 → 设计器，AI 负责草案，人负责口径。' },
         { step: 'IN-02', t: '统一 AI 能力接入接口', d: '服务端为 AI 能力预留统一 REST 接口，问答 / 问数 / 推荐可复用同一套鉴权与审计链路。' },
@@ -581,7 +581,7 @@ window.SITE_PROJECTS = {
       status: 'research', statusText: '试点方案 / 本地演示', period: '2026.10',
       role: '产品方案 / 演示工程', featured: false,
       desc: '一套关于「AI 服务怎么交、怎么验收」的方案加一个本地演示：交付七类资产，每类写清验收方式，也写清哪些做不到。',
-      summary: '当时想解决的问题是：客户拿到的常常是一堆提示词，换个模板就废。所以改成交付资产——品牌定义、人工确认的母版、规范与规则、可复用模板、提示词与技能、工具适配、交接治理，七类各有验收方式。执行上人先批母版，再进结构化任务，模板和代码跑，最后自动检查加人工复核，把判断和执行分开。演示工程刻意没调大模型，先验证确定性执行层稳不稳。',
+      summary: '当时要解决的问题很具体。客户拿到的常常是一堆提示词，换个模板就废。所以改成交付资产：品牌定义、人工确认的母版、规范与规则、可复用模板、提示词与技能、工具适配、交接治理，七类各有验收方式。执行上人先批母版，再进结构化任务，模板和代码跑，最后自动检查加人工复核，把判断和执行分开。演示工程刻意没调大模型，先验证确定性执行层稳不稳。',
       stack: ['Markdown / JSON 契约', 'SVG', '静态 HTML', 'DOCX / PPTX 生成', '离线浏览器预览', '需求追踪台账', '兼容矩阵'],
       metrics: [
         { num: 'D01–D07', label: '七类交付资产' },

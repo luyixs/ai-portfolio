@@ -24,7 +24,7 @@
     { id: 'capability', t: '能力', d: 'Agent 运行时的机制落点' },
     { id: 'tracks', t: '三条线', d: '问答 / 问数 / 协作' },
     { id: 'method', t: '做法', d: '开发约束 · 版本门禁 · 复盘' },
-    { id: 'about', t: '关于', d: '经历 · 常问问题 · 脱敏说明' }
+    { id: 'about', t: '关于', d: '经历 · 常问问题 · 技术栈' }
   ];
   var state = { q: '', cat: 'all', layout: 'grid', cap: 0, pendingCap: null };
   var toastTimer = null;
@@ -100,6 +100,7 @@
       '<p class="pc-desc">' + esc(p.desc) + '</p>' +
       '<div class="pc-foot">' +
       '<span class="tag">' + esc(catLabel(p.category)) + '</span>' +
+      (window.SiteDemo && window.SiteDemo.has(p.id) ? '<span class="tag tag-demo">可试</span>' : '') +
       '<span class="tag">' + esc(p.period) + '</span>' +
       '<span class="tag">' + joinText(p.stack.slice(0, 3)) + '</span></div>' +
       '</a>';
@@ -211,6 +212,7 @@
     }).join('');
 
     var secs = [
+      { id: 'demo', label: '试一下', title: '先点一遍', intro: '离线演示：数据和数字是预置的，结构、口径、步骤是真的。' },
       { id: 'features', label: '功能', title: '做了哪些功能', intro: '按模块写，标出哪一步交给了模型。' },
       { id: 'arch', label: '链路', title: '数据怎么走', intro: '从输入到输出的关键几步，以及当时为什么这么取舍。' },
       { id: 'ai', label: '模型位置', title: '模型在哪一步', intro: '哪些交给模型，哪些交给规则和解析器，理由是什么。' },
@@ -239,7 +241,10 @@
       '<p class="arch-note">全站统一：企业名、客户信息、联系方式、内网地址、真实业务编号和凭据一律不出现；量化指标都是聚合后的效果数据。' +
       '细节在<a href="#/about" data-nav="about">关于页</a>。</p>';
 
-    var bodies = { features: featuresHTML, arch: archHTML, ai: aiHTML, govern: governHTML, desens: desensHTML };
+    var demoHTML = window.SiteDemo && window.SiteDemo.has(p.id)
+      ? '<div class="demo-wrap">' + window.SiteDemo.html(p.id) + '</div>'
+      : '<p class="arch-note">这个项目没做演示。</p>';
+    var bodies = { demo: demoHTML, features: featuresHTML, arch: archHTML, ai: aiHTML, govern: governHTML, desens: desensHTML };
 
     root.innerHTML = '<a class="detail-back" href="#/projects" data-nav="projects">← 项目清单</a>' +
       '<div class="detail-hero"><p class="dh-code">' + esc(catLabel(p.category)) + '　·　' +
@@ -266,6 +271,10 @@
         });
       });
     });
+
+    if (window.SiteDemo && window.SiteDemo.has(p.id)) {
+      window.SiteDemo.mount(p.id, $('.demo-wrap', root));
+    }
   }
 
   /* ---------------- 能力 ---------------- */
@@ -377,9 +386,6 @@
     $('#profileMeta').innerHTML = S.profileMeta.map(function (m) {
       return '<li><span>' + esc(m[0]) + '</span><span>' + esc(m[1]) + '</span></li>';
     }).join('');
-    $('#desensRules').innerHTML = S.desensRules.map(function (r) {
-      return '<div class="dr"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>';
-    }).join('');
   }
 
   /* ---------------- 路由 ---------------- */
@@ -445,15 +451,8 @@
       if (a) closeMenu();
     });
     $('#backTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    $('#printBtn').addEventListener('click', function () { window.print(); });
-    $('#copyIntro').addEventListener('click', function () {
-      var text = S.config.intro;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          toast('已复制，不含敏感信息');
-        }, function () { fallbackCopy(text); });
-      } else fallbackCopy(text);
-    });
+    var printBtn = $('#printBtn');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
     var ticking = false;
     window.addEventListener('scroll', function () {
       if (ticking) return;
